@@ -80,6 +80,13 @@ option is enabled once.
 Microsoft revokes old shim versions over time (via dbx updates), so rebuild with a fresh
 `./fetch-debian.sh` every few months.
 
+## Download
+
+A ready-built `diskwipe.iso` (with its SHA256 checksum) is attached to each
+[release](https://github.com/cisrobm/diskwipe-iso/releases). Check it before use:
+
+    sha256sum -c diskwipe.iso.sha256
+
 ## Build
 
 ```bash
@@ -136,3 +143,9 @@ Requires `qemu-system-x86`, `edk2-ovmf`, `socat`.
 - Overwriting flash (USB sticks, SD cards) cannot reach spare/remapped blocks. For
   highly sensitive data on such media, physical destruction is the safe option.
 - Drives plugged in after the drive scan are not wiped.
+
+## License
+
+This project's own files are under the [MIT license](LICENSE). The ISO image also contains
+third-party software (Linux kernel, GRUB, shim, busybox, bash and others) under their own
+licenses, mostly GPL; see [THIRD_PARTY.md](THIRD_PARTY.md).
