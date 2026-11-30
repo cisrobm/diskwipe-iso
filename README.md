@@ -1,15 +1,26 @@
 # DiskWipe ISO
 
 A bootable ISO that automatically erases **every** attached drive, all in parallel,
-with no keypresses, and then powers the machine off. It boots on:
+with no keypresses, and then powers the machine off. "Every attached drive" means:
+
+- all **SATA** drives (HDDs and SSDs, internal or eSATA)
+- all **NVMe** SSDs
+- **any and all USB drives**: USB sticks, external hard disks and SSDs, USB card readers,
+  and the DiskWipe boot stick itself unless you pull it out in time
+- all **memory cards**: SD, microSD and MMC cards, in a built-in or USB card reader
+- also SAS/SCSI drives and eMMC storage
+
+It boots on:
 
 - UEFI with **Secure Boot on** (no BIOS visit needed on most PCs)
 - UEFI with Secure Boot off
 - legacy BIOS
 
 > **Danger:** booting this ISO destroys all data on every internal and external
-> drive it can see, including the boot stick itself unless it is pulled out in time.
-> There is a 10-second on-screen warning; the only way to abort is to cut the power.
+> drive it can see: SATA, NVMe, every USB drive and every memory card, including the
+> boot stick itself unless it is pulled out in time. Unplug anything you want to keep
+> before you boot it. There is a 10-second on-screen warning; the only way to abort is
+> to cut the power.
 
 ## What happens after boot
 
