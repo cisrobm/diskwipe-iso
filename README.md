@@ -139,6 +139,16 @@ stick) and checks that every image is zeroed and the VM powers itself off.
 
 Requires `qemu-system-x86`, `edk2-ovmf`, `socat`.
 
+## Tested on real hardware
+
+| Date | Machine | Drives | Result |
+|---|---|---|---|
+| 2026-11 | older laptop | 1 SATA SSD, 2 USB drives | all drives wiped, powered off by itself |
+
+Which erase method ran on each drive was not recorded, so the hardware erase paths below
+still count as untested. When you test, note the history line under each drive on the
+final screen (e.g. `+ ATA Sanitize block erase`) and add a row here.
+
 ## Limitations
 
 - The hardware erase paths (NVMe/ATA/SCSI Sanitize, ATA Security Erase, NVMe crypto
