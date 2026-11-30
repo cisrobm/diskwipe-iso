@@ -1,0 +1,4 @@
+# downloaded by fetch-debian.sh
+debian/
+# build output
+out/

@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# PID 1 inside the DiskWipe initramfs: mount the basics, then run the wiper.
+export PATH=/usr/bin
+mount -t proc     proc /proc
+mount -t sysfs    sys  /sys
+mount -t devtmpfs dev  /dev
+mkdir -p /dev/pts /run /tmp
+mount -t tmpfs    run  /run
+mount -t securityfs sec /sys/kernel/security 2>/dev/null   # lockdown status (informational)
+exec </dev/console >/dev/console 2>&1
+dmesg -n 1                      # keep kernel messages off the progress screen
+grep -q 'loglevel=[4-9]' /proc/cmdline && dmesg -n 7   # test/debug boots only
+for t in /dev/tty[0-9]*; do printf '\e[9;0]\e[14;0]' > "$t" 2>/dev/null; done   # no blanking
+exec /usr/bin/diskwipe
